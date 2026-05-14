@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>LunaEase Period Care</title>
+    <meta name="description" content="A private period comfort app with cycle tracking, relief tools, and engaging distraction games." />
+    <meta name="theme-color" content="#ba4a65" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="LunaEase" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="App navigation">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">LE</span>
+          <div>
+            <h1>LunaEase</h1>
+            <p>Period comfort companion</p>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Sections">
+          <button class="nav-tab active" data-view="today" type="button">
+            <span aria-hidden="true">◐</span>
+            Today
+          </button>
+          <button class="nav-tab" data-view="tracker" type="button">
+            <span aria-hidden="true">□</span>
+            Tracker
+          </button>
+          <button class="nav-tab" data-view="care" type="button">
+            <span aria-hidden="true">◇</span>
+            Care
+          </button>
+          <button class="nav-tab" data-view="relief" type="button">
+            <span aria-hidden="true">◎</span>
+            Relief
+          </button>
+          <button class="nav-tab" data-view="play" type="button">
+            <span aria-hidden="true">✦</span>
+            Play
+          </button>
+        </nav>
+
+        <div class="care-note">
+          <strong>Health note</strong>
+          <p>Comfort tools can help you cope, but severe or unusual pain needs medical care.</p>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <section class="view active" id="today" aria-labelledby="today-title">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Today</p>
+              <h2 id="today-title">Welcome back.</h2>
+              <p class="personal-note" id="personalNote">How are you doing today?</p>
+            </div>
+            <div class="date-pill" id="todayDate"></div>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel cycle-panel" aria-labelledby="cycle-title">
+              <div class="panel-title">
+                <h3 id="cycle-title">Cycle snapshot</h3>
+                <span id="cycleHint">Add dates to personalize</span>
+              </div>
+              <div class="cycle-meter" aria-hidden="true">
+                <svg viewBox="0 0 180 180">
+                  <circle class="meter-track" cx="90" cy="90" r="74"></circle>
+                  <circle class="meter-progress" id="cycleProgress" cx="90" cy="90" r="74"></circle>
+                </svg>
+                <div>
+                  <strong id="cycleDay">--</strong>
+                  <span>cycle day</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel checkin-panel" aria-labelledby="checkin-title">
+              <div class="panel-title">
+                <h3 id="checkin-title">Quick check-in</h3>
+                <span id="saveStatus" role="status">Saved on this device</span>
+              </div>
+
+              <form id="checkinForm" class="checkin-form">
+                <label>
+                  Your name
+                  <input id="profileName" type="text" maxlength="24" autocomplete="given-name" placeholder="Paula" />
+                </label>
+
+                <label>
+                  Flow
+                  <select id="flowLevel">
+                    <option value="none">None</option>
+                    <option value="spotting">Spotting</option>
+                    <option value="light">Light</option>
+                    <option value="medium">Medium</option>
+                    <option value="heavy">Heavy</option>
+                  </select>
+                </label>
+
+                <label>
+                  Cramp intensity
+                  <input id="crampLevel" type="range" min="0" max="10" value="4" />
+                  <span class="range-value"><b id="crampValue">4</b>/10</span>
+                </label>
+
+                <fieldset>
+                  <legend>Mood</legend>
+                  <div class="mood-grid" id="moodGrid">
+                    <button type="button" data-mood="steady">Steady</button>
+                    <button type="button" data-mood="tired">Tired</button>
+                    <button type="button" data-mood="sensitive">Sensitive</button>
+                    <button type="button" data-mood="restless">Restless</button>
+                  </div>
+                </fieldset>
+
+                <label>
+                  Notes
+                  <textarea id="notes" rows="3" placeholder="Symptoms, cravings, medicine, sleep..."></textarea>
+                </label>
+              </form>
+            </section>
+
+            <section class="panel comfort-panel" aria-labelledby="comfort-title">
+              <div class="panel-title">
+                <h3 id="comfort-title">Suggested comfort</h3>
+                <span id="comfortTag">Based on cramps</span>
+              </div>
+              <div class="comfort-card" id="comfortCard">
+                <div class="comfort-icon" aria-hidden="true">◎</div>
+                <div>
+                  <h4 id="comfortHeading">Start with slow breathing</h4>
+                  <p id="comfortCopy">A short guided rhythm can lower tension while you set up heat or rest.</p>
+                </div>
+              </div>
+              <div class="action-row">
+                <button class="primary" data-view-link="relief" type="button">Start relief</button>
+                <button class="secondary" data-view-link="play" type="button">Distract me</button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="tracker" aria-labelledby="tracker-title">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Tracker</p>
+              <h2 id="tracker-title">Build a private pattern over time.</h2>
+            </div>
+          </div>
+
+          <div class="tracker-layout">
+            <section class="panel" aria-labelledby="cycle-settings-title">
+              <h3 id="cycle-settings-title">Cycle settings</h3>
+              <form id="cycleForm" class="settings-form">
+                <label>
+                  Last period start
+                  <input id="lastStart" type="date" />
+                </label>
+                <label>
+                  Average cycle length
+                  <input id="cycleLength" type="number" min="18" max="45" value="28" />
+                </label>
+                <label>
+                  Average period length
+                  <input id="periodLength" type="number" min="2" max="10" value="5" />
+                </label>
+              </form>
+            </section>
+
+            <section class="panel" aria-labelledby="log-title">
+              <div class="panel-title">
+                <h3 id="log-title">Recent entries</h3>
+                <button class="secondary small" id="clearLogs" type="button">Clear logs</button>
+              </div>
+              <div class="log-list" id="logList"></div>
+            </section>
+
+            <section class="panel activity-panel" aria-labelledby="activity-title">
+              <div class="panel-title">
+                <h3 id="activity-title">Activity history</h3>
+                <span id="backendStatus">Local mode</span>
+              </div>
+              <div class="activity-list" id="activityList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="care" aria-labelledby="care-title">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Care</p>
+              <h2 id="care-title">Simple health guidance for body, sex, food, and support.</h2>
+            </div>
+          </div>
+
+          <div class="care-grid">
+            <section class="panel advice-panel" aria-labelledby="sexual-health-title">
+              <img class="care-image" src="./images/sexual-health.svg" alt="Shield, heart, and test card representing safer sexual health choices" />
+              <div class="panel-title">
+                <h3 id="sexual-health-title">Sexual health</h3>
+                <span>Safer choices</span>
+              </div>
+              <div class="advice-list">
+                <article>
+                  <strong>Use protection consistently</strong>
+                  <p>Condoms and other barriers lower STI risk when used correctly every time for vaginal, oral, or anal sex.</p>
+                </article>
+                <article>
+                  <strong>Test, even without symptoms</strong>
+                  <p>Many STIs have no obvious symptoms. If sexually active, testing helps protect you and your partner.</p>
+                </article>
+                <article>
+                  <strong>Talk before intimacy</strong>
+                  <p>Share boundaries, contraception plans, recent testing, and what feels comfortable before sex.</p>
+                </article>
+                <article>
+                  <strong>Pause if something feels wrong</strong>
+                  <p>Seek care for pelvic pain, unusual discharge, sores, itching, bleeding after sex, or pain during sex.</p>
+                </article>
+              </div>
+            </section>
+
+            <section class="panel advice-panel" aria-labelledby="diet-title">
+              <img class="care-image" src="./images/diet.svg" alt="Balanced plate with water and nutritious foods" />
+              <div class="panel-title">
+                <h3 id="diet-title">Good dieting</h3>
+                <span>Period-friendly meals</span>
+              </div>
+              <div class="advice-list">
+                <article>
+                  <strong>Build steady plates</strong>
+                  <p>Combine protein, high-fiber carbs, colorful vegetables or fruit, and healthy fats to keep energy stable.</p>
+                </article>
+                <article>
+                  <strong>Support iron and hydration</strong>
+                  <p>Try beans, fish, eggs, leafy greens, lean meat, nuts, and water, especially on heavier flow days.</p>
+                </article>
+                <article>
+                  <strong>Reduce cramp triggers</strong>
+                  <p>When cramps are high, go lighter on alcohol, excess caffeine, very salty foods, and high-sugar snacks.</p>
+                </article>
+                <article>
+                  <strong>Keep comfort foods intentional</strong>
+                  <p>Cravings are normal. Pair treats with something filling so you feel satisfied longer.</p>
+                </article>
+              </div>
+            </section>
+
+            <section class="panel share-panel" aria-labelledby="share-title">
+              <img class="care-image wide" src="./images/share-progress.svg" alt="Phone sharing a progress summary with two friends" />
+              <div class="panel-title">
+                <h3 id="share-title">Share progress</h3>
+                <span>Friends or support circle</span>
+              </div>
+              <div class="progress-summary" id="progressSummary"></div>
+              <div class="action-row">
+                <button class="primary" id="shareProgress" type="button">Share progress</button>
+                <button class="secondary" id="copyProgress" type="button">Copy summary</button>
+              </div>
+              <p class="privacy-note" id="shareStatus" role="status">Only share what you are comfortable sending.</p>
+            </section>
+
+            <section class="panel advice-panel" aria-labelledby="care-warning-title">
+              <img class="care-image" src="./images/get-help.svg" alt="Medical cross and alert symbol for symptoms that need care" />
+              <div class="panel-title">
+                <h3 id="care-warning-title">When to get help</h3>
+                <span>Do not ignore</span>
+              </div>
+              <div class="advice-list compact">
+                <article>
+                  <strong>Call a clinician</strong>
+                  <p>Get medical advice for severe pain, sudden new pain, fever, fainting, very heavy bleeding, possible pregnancy, or symptoms that interrupt normal life.</p>
+                </article>
+              </div>
+            </section>
+
+            <section class="panel sources-panel" aria-labelledby="sources-title">
+              <img class="care-image wide" src="./images/references.svg" alt="Open health guide with verified reference marks" />
+              <h3 id="sources-title">Trusted references</h3>
+              <div class="source-links">
+                <a href="https://www.cdc.gov/sti/prevention/index.html" target="_blank" rel="noreferrer">CDC STI prevention</a>
+                <a href="https://www.cdc.gov/sti/testing/index.html" target="_blank" rel="noreferrer">CDC STI testing</a>
+                <a href="https://www.cdc.gov/nutrition/features/healthy-eating-tips.html" target="_blank" rel="noreferrer">CDC healthy eating</a>
+                <a href="https://www.acog.org/womens-health/faqs/painful-periods" target="_blank" rel="noreferrer">ACOG period pain</a>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="relief" aria-labelledby="relief-title">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Relief</p>
+              <h2 id="relief-title">Guided comfort session</h2>
+            </div>
+            <button class="secondary" id="resetSession" type="button">Reset</button>
+          </div>
+
+          <div class="relief-grid">
+            <section class="panel breathing-panel" aria-labelledby="breathing-title">
+              <h3 id="breathing-title">Breathing rhythm</h3>
+              <div class="breath-visual" id="breathVisual">
+                <canvas id="breathCanvas" width="420" height="420" aria-hidden="true"></canvas>
+                <div class="breath-text">
+                  <strong id="breathPhase">Inhale</strong>
+                  <span id="breathCount">4</span>
+                </div>
+              </div>
+              <div class="action-row">
+                <button class="primary" id="toggleBreathing" type="button">Start</button>
+                <button class="secondary" id="nextBreathMode" type="button">Mode: calm</button>
+              </div>
+            </section>
+
+            <section class="panel timer-panel" aria-labelledby="timer-title">
+              <h3 id="timer-title">Heat pad timer</h3>
+              <div class="timer-display" id="timerDisplay">20:00</div>
+              <div class="timer-controls">
+                <button class="secondary" data-minutes="10" type="button">10 min</button>
+                <button class="secondary" data-minutes="15" type="button">15 min</button>
+                <button class="secondary" data-minutes="20" type="button">20 min</button>
+              </div>
+              <button class="primary full" id="toggleTimer" type="button">Start timer</button>
+            </section>
+
+            <section class="panel stretch-panel" aria-labelledby="stretch-title">
+              <div class="panel-title">
+                <h3 id="stretch-title">Gentle movement</h3>
+                <span id="stretchCounter">1 of 4</span>
+              </div>
+              <div class="stretch-card">
+                <span id="stretchDuration">60 sec</span>
+                <h4 id="stretchName">Knees-to-chest hold</h4>
+                <p id="stretchCopy">Lie down and pull both knees toward your chest. Keep your jaw and shoulders soft.</p>
+              </div>
+              <button class="secondary full" id="nextStretch" type="button">Next movement</button>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="play" aria-labelledby="play-title">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Play</p>
+              <h2 id="play-title">Short distractions that keep your mind busy.</h2>
+            </div>
+            <div class="score-pill">Score <strong id="score">0</strong></div>
+          </div>
+
+          <div class="play-grid">
+            <section class="panel game-panel" aria-labelledby="game-title">
+              <div class="panel-title">
+                <h3 id="game-title">Wishlist words</h3>
+                <button class="secondary small" id="newGame" type="button">New round</button>
+              </div>
+              <div class="game-modes" aria-label="Game choices">
+                <button class="game-mode active" data-game-mode="wishlist" type="button">Wishlist</button>
+                <button class="game-mode" data-game-mode="glow" type="button">Glow picks</button>
+                <button class="game-mode" data-game-mode="calm" type="button">Calm taps</button>
+              </div>
+              <div class="recall-target word-target" id="recallTarget" aria-live="polite"></div>
+              <div class="game-board word-board" id="gameBoard" aria-label="Wishlist word game"></div>
+              <p class="game-status" id="gameStatus">Use the letter boxes to spell the item.</p>
+            </section>
+
+            <section class="panel prompts-panel" aria-labelledby="prompts-title">
+              <h3 id="prompts-title">Attention prompts</h3>
+              <div class="prompt-card" id="promptCard">
+                <span>01</span>
+                <p>Name five soft textures you can see or imagine.</p>
+              </div>
+              <button class="primary full" id="nextPrompt" type="button">Another prompt</button>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

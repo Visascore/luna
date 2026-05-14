@@ -1,0 +1,20 @@
+{
+  "name": "LunaEase Period Care",
+  "short_name": "LunaEase",
+  "description": "A private period comfort app with cycle tracking, relief tools, and engaging distraction games.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f2ee",
+  "theme_color": "#ba4a65",
+  "orientation": "portrait",
+  "categories": ["health", "lifestyle"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

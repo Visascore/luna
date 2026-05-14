@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">LunaEase app icon</title>
+  <rect width="512" height="512" rx="112" fill="#ba4a65"/>
+  <circle cx="256" cy="256" r="158" fill="#f6f2ee"/>
+  <path d="M323 140c-42 17-72 58-72 106 0 55 39 101 91 112-23 28-58 46-98 46-70 0-127-57-127-127 0-65 49-119 112-126 23-3 52 4 94-11Z" fill="#277a75"/>
+  <path d="M175 332c34-9 67-9 101 0 10 3 15 16 8 25-18 22-51 22-69 0-7-9-2-22 8-25Z" fill="#ba4a65" opacity=".9"/>
+  <text x="256" y="292" text-anchor="middle" font-family="Arial, sans-serif" font-size="96" font-weight="800" fill="#2d2425">LE</text>
+</svg>

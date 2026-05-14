@@ -1,0 +1,9 @@
+{
+  "name": "lunaease-period-care",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check app.js && node --check service-worker.js && node --check server.js"
+  }
+}
